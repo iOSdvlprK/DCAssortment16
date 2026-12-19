@@ -8,12 +8,14 @@
 import SwiftUI
 
 struct MenuView: View {
-    @Binding var selectedMenu: Menu
+    @AppStorage("selectedMenu") var selectedMenu: Menu = .compass
+    @Environment(\.dismiss) var dismiss
     
     var body: some View {
         List(navigationItems) { item in
             Button {
                 selectedMenu = item.menu
+                dismiss()
             } label: {
                 Label(item.title, systemImage: item.icon)
                     .foregroundStyle(.primary)
@@ -25,5 +27,5 @@ struct MenuView: View {
 }
 
 #Preview {
-    MenuView(selectedMenu: .constant(.compass))
+    MenuView()
 }
