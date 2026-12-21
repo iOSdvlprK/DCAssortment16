@@ -13,14 +13,12 @@ struct ChartView: View {
         Chart {
             ForEach(data) { item in
                 LineMark(x: .value("Day", item.day), y: .value("Value", item.value), series: .value("Year", "2026"))
-                    .clipShape(RoundedRectangle(cornerRadius: 10))
                     .interpolationMethod(.catmullRom)
                     .foregroundStyle(by: .value("Year", "2026"))
                     .symbol(by: .value("Year", "2026"))
             }
             ForEach(data2) { item in
                 LineMark(x: .value("Day", item.day), y: .value("Value", item.value), series: .value("Year", "2025"))
-                    .clipShape(RoundedRectangle(cornerRadius: 10))
                     .interpolationMethod(.catmullRom)
                     .foregroundStyle(by: .value("Year", "2025"))
                     .symbol(by: .value("Year", "2025"))
